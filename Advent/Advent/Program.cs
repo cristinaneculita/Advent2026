@@ -2,23 +2,32 @@
 
 var l = lines.Length;
 var dictionary = new Dictionary<int, int>();
-for (int i = 0; i < l; i++)
+char[] car;
+//for (int i = 0; i < l; i++)
+//{
+    car = lines[0].ToCharArray();
+//}
+long travel = 0;
+var repeatedc = "roygbv";
+var indexOld = 0;
+var indexNew = 0;
+for (int i = 0; i < car.Length; i++)
 {
-   var number = int.Parse(lines[i]);
-   if (dictionary.ContainsKey(number))
-   {
-       dictionary[number]++;
-   }
-   else
-   {
-       dictionary[number] = 1;
-   }
+    indexNew = repeatedc.IndexOf(car[i],indexOld+1);
+    var steps = 0;
+    if (indexNew > 0)
+    {
+        steps = indexNew - indexOld;
+        indexOld = indexNew;
+    }
+    else
+    {
+        indexNew = repeatedc.IndexOf(car[i],0);
+        steps = 6 - indexOld + indexNew;
+        indexOld = indexNew;
+    }
+    travel += steps;
 }
-var sorted = dictionary.OrderByDescending(x => x.Value).ToList();
-var rez = sorted[0].Key * sorted[1].Key * sorted[2].Key;
-var sorted2 = dictionary.OrderBy(x => x.Value).ToList();
-var rez2 = sorted2[0].Key * sorted2[1].Key * sorted2[2].Key;
+Console.WriteLine(travel);
 
-
-Console.WriteLine(rez2);
 Console.ReadKey();
