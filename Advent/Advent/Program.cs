@@ -3,109 +3,43 @@
 var l = lines.Length;
 var dictionary = new Dictionary<int, int>();
 List<char> car;
-//for (int i = 0; i < l; i++)
-//{
-    car = lines[0].ToCharArray().ToList();
-//}
-long travel = 0;
-var repeatedc = "roygbv";
-var indexOld = 0;
-var indexNew = 0;
-bool first = true;
-int less = 0;
-while (car.Any(e=>e.Equals('r')))
+char[][] padure = new char[l][];
+bool[][] luat = new bool[l][];
+int total = 0;
+for (int i = 0; i < l; i++)
 {
-    var c = car.First(e => e.Equals('r'));
-    travel += 6;
-    car.Remove(c);
-    first = false;
-}
-if (first)
-    less++;
-first = true;
-while (car.Any(e => e.Equals('v')))
-{
-    var c = car.First(e => e.Equals('v'));
-    if (first)
-    {
-        travel += 5 - less; ;
-        first = false;
-    }
-    else
-        travel += 6;
-    car.Remove(c);
-    less = 0;
-}
-if (first)
-    less++;
-first = true;
-while (car.Any(e => e.Equals('b')))
-{
-   
-    var c = car.First(e => e.Equals('b'));
-    if (first)
-    {
-        travel += 5-less;
-        first = false;
-    }
-    else
-        travel += 6;
-    car.Remove(c);
-    less = 0;
-}
-if (first)
-    less++;
-first = true;
-while (car.Any(e => e.Equals('g')))
-{
-
-    var c = car.First(e => e.Equals('g'));
-    if (first)
-    {
-        travel += 5 - less;
-        first = false;
-    }
-    else
-        travel += 6;
-    car.Remove(c);
-    less = 0;
-}
-if (first)
-    less++;
-first = true;
-while (car.Any(e => e.Equals('y')))
-{
-   
-    var c = car.First(e => e.Equals('y'));
-    if (first)
-    {
-        travel += 5 - less;
-        first = false;
-    }
-    else
-        travel += 6;
-    car.Remove(c);
-    less = 0;
-}
-if (first)
-    less++;
-first = true;
-while (car.Any(e => e.Equals('o')))
-{
-    
-    var c = car.First(e => e.Equals('o'));
-    if (first)
-    {
-        travel += 5 - less;
-        first = false;
-    }
-    else
-        travel += 6;
-    car.Remove(c);
-    less = 0;
+    padure[i] = lines[i].ToCharArray();
 }
 
+for (int i=0;i<l;i++)
+	for (int j = 0; j < l; j++)
+	{
+		if (padure[i][j] == '#')
+		{
+			for (int k = j + 1; k < l; k++)
+				if (padure[i][k] == '#')
+				{
+					var x = GasestePosibilPatrat(i, j, k);
+					if (x)
+						total++;
+				}
+		}
+	}
 
-Console.WriteLine(travel);
+bool GasestePosibilPatrat(int i, int j, int k)
+{
+	var lungime = k - j;
+	if (i + lungime >= l)
+		return false;
+	if (j + lungime >= l)
+		return false;
+	if (padure[i + lungime][j] == '.')
+		return false;
+	if (padure[i + lungime][j+lungime]=='.')
+			return false;
+	return true;
+}
+
+Console.WriteLine(total);
 
 Console.ReadKey();
