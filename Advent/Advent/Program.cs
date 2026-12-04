@@ -4,69 +4,61 @@ string[] lines = File.ReadAllLines("input.txt");
 
 var l = lines.Length;
 var dictionary = new Dictionary<int, int>();
-List<char> car;
-char[][] padure = new char[l][];
-bool[][] luat = new bool[l][];
 int total = 0;
+List<char[]> car= new List<char[]>();
 for (int i = 0; i < l; i++)
 {
-    padure[i] = lines[i].ToCharArray();
+  car.Add(lines[i].ToCharArray());
 }
 
-for (int i = 0; i < l; i++)
-	for (int j = 0; j < l; j++)
-	{
-		if (padure[i][j] == '#')
-		{
-			//for (int k = j + 1; k < l; k++)
-			//	if (padure[i][k] == '#')
-			//	{
-			//		var x = GasestePosibilPatrat(i, j, k);
-			//		if (x)
-			//			total++;
-			//	}
-			for (int k = j + 1; k < l; k++)
-				for (int m = i; m < l; m++)
-					if (padure[m][k] == '#')
-					{
-						if (GasestePadureOblica(i, j, m, k))
-							total++;
-					}
-		}
-	}
-
-bool GasestePosibilPatrat(int i, int j, int k)
+foreach (var item in car)
 {
-	var lungime = k - j;
-	if (i + lungime >= l)
-		return false;
-	if (j + lungime >= l)
-		return false;
-	if (padure[i + lungime][j] == '.')
-		return false;
-	if (padure[i + lungime][j+lungime]=='.')
-			return false;
-	return true;
+    int len = 1;
+    while(!CanItBe(item, len))
+    {
+        len++;
+    }
+    total += len;
+    Console.WriteLine(len);
+
 }
-bool GasestePadureOblica(int i, int j, int m, int k)
+
+bool CanItBe(char[] rand, int len)
 {
-	int lungime = k - j;
-	int latime = m - i;
+    var solid = rand.Count(c => !c.Equals('?'));
+    if (solid == 0 || solid == 1)
+        return true;
+    var cate = rand.Count()/ len;
+    var rest = rand.Count() % len;
+    if (rest != 0)
+        cate++;
+    for (int i = 0; i < cate; i++)
+    {
+        for (int k = i+1; k < cate; k++)
+        {
+            for (int j = 0; j < len; j++)
+            {   if (k * len + j >= rand.Count())
+                    break;
+                if (j + i *len >= rand.Count())
+                    break;
+                if (!Same(rand[j+i*len], rand[k * len + j]))
+                    return false;
+            }
+           
+        }
+    }
 
-	if (m + lungime >= l)
-		return false;
-	if (k - latime < 0)
-		return false;
-	if (padure[m + lungime][k - latime] == '.')
-		return false;
 
-	if (i + lungime >= l)
-		return false;
-	if (j - latime < 0)
-		return false;
-	if (padure[i + lungime][j - latime] == '.')
-		return false;
-	return true;
+    return true;
+}
+
+bool Same(char v1, char v2)
+{
+    if (v1 == v2)
+        return true;
+    if(v1 == '?' || v2 == '?')
+        return true;
+    return false;
 }
 
 Console.WriteLine(total);
