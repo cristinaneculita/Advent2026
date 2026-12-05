@@ -6,22 +6,37 @@ var l = lines.Length;
 var dictionary = new Dictionary<int, int>();
 int total = 0;
 List<char[]> car= new List<char[]>();
+var all = 0;
 for (int i = 0; i < l; i++)
 {
-  car.Add(lines[i].ToCharArray());
+    car.Add(lines[i].ToCharArray());
+    all += lines[i].Count();
 }
 
-foreach (var item in car)
+char[] carall = new char[0];
+for (int i = 0; i < l; i++)
 {
-    int len = 1;
-    while(!CanItBe(item, len))
-    {
-        len++;
-    }
-    total += len;
-    Console.WriteLine(len);
-
+    carall = carall.Concat(lines[i].ToCharArray()).ToArray();
 }
+
+//foreach (var item in car)
+//{
+//    int len = 1;
+//    while(!CanItBe(item, len))
+//    {
+//        len++;
+//    }
+//    total += len;
+//    Console.WriteLine(len);
+
+//}
+int len = 1;
+while (!CanItBe(carall, len))
+{
+    len++;
+}
+total += len;
+Console.WriteLine(len);
 
 bool CanItBe(char[] rand, int len)
 {
