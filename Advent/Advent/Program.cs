@@ -1,81 +1,79 @@
 ﻿using System.Security.Cryptography;
+using System.Text;
 
 string[] lines = File.ReadAllLines("input.txt");
 
-var l = lines.Length;
-var dictionary = new Dictionary<int, int>();
-int total = 0;
-List<char[]> car= new List<char[]>();
-var all = 0;
-for (int i = 0; i < l; i++)
-{
-    car.Add(lines[i].ToCharArray());
-    all += lines[i].Count();
-}
+//var l = lines.Length;
 
-char[] carall = new char[0];
-for (int i = 0; i < l; i++)
+long Apply(long termen, int operation)
 {
-    carall = carall.Concat(lines[i].ToCharArray()).ToArray();
-}
-
-//foreach (var item in car)
-//{
-//    int len = 1;
-//    while(!CanItBe(item, len))
-//    {
-//        len++;
-//    }
-//    total += len;
-//    Console.WriteLine(len);
-
-//}
-int len = 1;
-while (!CanItBe(carall, len))
-{
-    len++;
-}
-total += len;
-Console.WriteLine(len);
-
-bool CanItBe(char[] rand, int len)
-{
-    var solid = rand.Count(c => !c.Equals('?'));
-    if (solid == 0 || solid == 1)
-        return true;
-    var cate = rand.Count()/ len;
-    var rest = rand.Count() % len;
-    if (rest != 0)
-        cate++;
-    for (int i = 0; i < cate; i++)
+    switch (operation)
     {
-        for (int k = i+1; k < cate; k++)
+        case 0://[/3]
+            return termen / 3;
+        case 1://[*5]
+            return termen * 5;
+        case 2://[*8]
+            return termen * 8;
+        case 3://bksp
+            return termen / 10;
+        case 4://[9]
+            return termen * 10 + 9;
+        case 5://[1->9]
+            return  int.Parse(termen.ToString().Replace("1", "9"));
+        case 6://[2]
+            return termen * 10 + 2;
+        case 7://[oct]
+            return Convert.ToInt64(Convert.ToString(termen, 8));
+        case 8://[0->3]
+            return int.Parse(termen.ToString().Replace("0", "3"));
+        default:
+            throw new Exception("Invalid operation");
+    }
+    return 0;
+}
+
+long total = 0;
+List<long> results = new List<long>();
+
+for (int i = 0; i < 9; i++)
+{
+    var r = Apply(0, i);
+    if (!results.Contains(r))
+    {
+        results.Add(r);
+        total += r;
+    }
+}
+
+for(int i = 0; i < 9; i++)
+{
+    for (int j = 0; j < 9; j++)
+    {
+        var r = Apply(Apply(0, i), j);
+        if (!results.Contains(r))
         {
-            for (int j = 0; j < len; j++)
-            {   if (k * len + j >= rand.Count())
-                    break;
-                if (j + i *len >= rand.Count())
-                    break;
-                if (!Same(rand[j+i*len], rand[k * len + j]))
-                    return false;
-            }
-           
+            results.Add(r);
+            total += r;
         }
     }
-
-
-    return true;
 }
 
-bool Same(char v1, char v2)
+for (int i = 0; i < 9; i++)
 {
-    if (v1 == v2)
-        return true;
-    if(v1 == '?' || v2 == '?')
-        return true;
-    return false;
+    for (int j = 0; j < 9; j++)
+    {
+        for (int k = 0; k < 9; k++)
+        {
+            var r = Apply(Apply(Apply(0, i), j), k);
+            if (!results.Contains(r))
+            {
+                results.Add(r);
+                total += r;
+            }
+        }
+    }
 }
-
 Console.WriteLine(total);
 
 Console.ReadKey();
