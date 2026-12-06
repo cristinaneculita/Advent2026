@@ -1,104 +1,105 @@
-﻿using System.Security.Cryptography;
+﻿using System.Drawing;
+using System.Runtime.CompilerServices;
+using System.Security.Cryptography;
 using System.Text;
 
 string[] lines = File.ReadAllLines("input.txt");
 
-//var l = lines.Length;
+var l = lines.Length;
+//line looks like 1255-1043,1470,628
+List<Point> points = new List<Point>();
 
-long Apply(long termen, int operation)
+foreach (var line in lines)
 {
-    switch (operation)
-    {
-        case 0://[/3]
-            return termen / 3;
-        case 1://[*5]
-            return termen * 5 < 10000 ? termen * 5 : termen;
-        case 2://[*8]
-            return termen * 8 < 10000 ? termen * 8 : termen;
-        case 3://bksp
-            return termen / 10;
-        case 4://[9]
-            return termen * 10 + 9 < 10000 ? termen * 10 + 9 : termen;
-        case 5://[1->9]
-            return  int.Parse(termen.ToString().Replace("1", "9"));
-        case 6://[2]
-            return termen * 10 + 2 < 10000 ? termen * 10 + 2 : termen;
-        case 7://[oct]
-            return Convert.ToInt64(Convert.ToString(termen, 8)) <10000 ? Convert.ToInt64(Convert.ToString(termen, 8)) : termen;
-        case 8://[0->3]
-            return int.Parse(termen.ToString().Replace("0", "3"));
-        default:
-            throw new Exception("Invalid operation");
-    }
-    return 0;
+    var parts = line.Split('-');
+    var dest = parts[1].Split(',').Select(x => int.Parse(x)).ToList();
+    points.Add(new Point(int.Parse(parts[0]), dest));
 }
-
-long total = 0;
-List<long> results = new List<long>();
-
-for (int i = 0; i < 9; i++)
+foreach (var point in points)
 {
-    var r = Apply(0, i);
-    if (!results.Contains(r))
+    foreach (var dest in point.Destinations)
     {
-        results.Add(r);
-        total += r;
-    }
-}
-Console.WriteLine("1:", total);
-for (int i = 0; i < 9; i++)
-{
-    for (int j = 0; j < 9; j++)
-    {
-        var r = Apply(Apply(0, i), j);
-        if (!results.Contains(r))
+        var destPoint = points.FirstOrDefault(p => p.Source == dest);
+        if (destPoint != null)
         {
-            results.Add(r);
-            total += r;
-        }
-    }
-}
-Console.WriteLine("2:", total);
-for (int i = 0; i < 9; i++)
-{
-    for (int j = 0; j < 9; j++)
-    {
-        for (int k = 0; k < 9; k++)
-        {
-            var r = Apply(Apply(Apply(0, i), j), k);
-            if (!results.Contains(r))
+            if (!destPoint.Destinations.Contains(point.Source))
             {
-                results.Add(r);
-                total += r;
+                destPoint.Destinations.Add(point.Source);
             }
         }
     }
 }
-Console.WriteLine("3: ",total);
-var adaugat = true;
-var ture = 3;
-while (adaugat)
+
+
+
+var possibleCenters = points.Where(p => p.Destinations.Count == 4).ToList();
+var maxscore = 0;
+var maxcenter = possibleCenters[0];
+foreach (var center in possibleCenters)
 {
-    adaugat = false;
-    ture++;
-    Console.WriteLine(ture);
-    var tempcol = results.ToList();
-    foreach (var item in tempcol)
+    var score = Score(center);
+    if(score > maxscore)
     {
-        for (int i = 0; i < 9; i++)
-        {
-            var r = Apply(item, i);
-            if (!results.Contains(r))
-            {
-                adaugat = true;
-                results.Add(r);
-                total += r;
-            }
-        }
+        maxscore = score;
+        maxcenter = center;
     }
-   
+    Console.WriteLine(score);
 }
 
-Console.WriteLine(total);
+Console.WriteLine(maxcenter.Source);
 Console.ReadKey();
+int Score(Point p)
+{
+    var list = new List<Point>();
+    foreach (var point in points)
+    {
+        point.Considered = false;
+    }
+    var tempPoint = new Point(p.Source, p.Destinations);
+    list.Add(tempPoint);
+    int score = 0;
+    int pasi = 0;
+    bool added = true;
+    while (added)
+    {
+        added = false;
+        var tempList = new List<Point>(list);
+        foreach (var item in tempList)
+        {
+            if (item.Destinations.Count > 2 && !item.Considered)
+            {
+                score += item.Destinations.Count;
+                foreach (var dest in item.Destinations)
+                {
+                    var destPoint = points.FirstOrDefault(p => p.Source == dest);
+                    if (destPoint != null && !list.Any(p => p.Source == destPoint.Source))
+                    {
+                        list.Add(destPoint);
+                        added = true;
+                    }
+                }
+                item.Considered = true;
+                added = true;
+                pasi++;
+            }
+            if(item.Destinations.Count == 2 && !item.Considered)
+            {
+                return score;
+            }
 
+        }
+    }
+    return score;
+}
+public class Point
+{
+    public int Source { get; set; }
+    public List<int> Destinations { get; set; }
+    public bool Considered { get; set; }
+    public Point(int s, List<int> d)
+    {
+        Source = s;
+        Destinations = d;
+        Considered = false;
+    }
+}
