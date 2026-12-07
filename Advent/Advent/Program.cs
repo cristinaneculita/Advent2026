@@ -76,24 +76,142 @@ var p2026= points.FirstOrDefault(p => p.Source == 2026);
 var n = p1.Destinations;
 
 
-//1: N V E S
-var n0= points.FirstOrDefault(p => p.Source == n[0]);
+////1: S V E N
+//var n0 = points.FirstOrDefault(p => p.Source == n[0]);
+//n0.X = p1.X;
+//n0.Y = p1.Y - 1;
+
+//var n1 = points.FirstOrDefault(p => p.Source == n[1]);
+//n1.X = p1.X - 1;
+//n1.Y = p1.Y;
+
+//var n2 = points.FirstOrDefault(p => p.Source == n[2]);
+//n2.X = p1.X + 1;
+//n2.Y = p1.Y;
+
+//var n3 = points.FirstOrDefault(p => p.Source == n[3]);
+//n3.X = p1.X;
+//n3.Y = p1.Y + 1;
+
+//2: S E V N
+var n0 = points.FirstOrDefault(p => p.Source == n[0]);
 n0.X = p1.X;
 n0.Y = p1.Y - 1;
 
 var n1 = points.FirstOrDefault(p => p.Source == n[1]);
-n1.X = p1.X-1;
+n1.X = p1.X + 1;
 n1.Y = p1.Y;
 
 var n2 = points.FirstOrDefault(p => p.Source == n[2]);
-n2.X = p1.X + 1;
+n2.X = p1.X - 1;
 n2.Y = p1.Y;
 
 var n3 = points.FirstOrDefault(p => p.Source == n[3]);
 n3.X = p1.X;
 n3.Y = p1.Y + 1;
 
+//3: N E V S
+//var n0 = points.FirstOrDefault(p => p.Source == n[0]);
+//n0.X = p1.X;
+//n0.Y = p1.Y + 1;
 
+//var n1 = points.FirstOrDefault(p => p.Source == n[1]);
+//n1.X = p1.X + 1;
+//n1.Y = p1.Y;
+
+//var n2 = points.FirstOrDefault(p => p.Source == n[2]);
+//n2.X = p1.X - 1;
+//n2.Y = p1.Y;
+
+//var n3 = points.FirstOrDefault(p => p.Source == n[3]);
+//n3.X = p1.X;
+//n3.Y = p1.Y - 1;
+
+////4: N V E S
+//var n0 = points.FirstOrDefault(p => p.Source == n[0]);
+//n0.X = p1.X;
+//n0.Y = p1.Y + 1;
+
+//var n1 = points.FirstOrDefault(p => p.Source == n[1]);
+//n1.X = p1.X - 1;
+//n1.Y = p1.Y;
+
+//var n2 = points.FirstOrDefault(p => p.Source == n[2]);
+//n2.X = p1.X + 1;
+//n2.Y = p1.Y;
+
+//var n3 = points.FirstOrDefault(p => p.Source == n[3]);
+//n3.X = p1.X;
+//n3.Y = p1.Y - 1;
+
+
+////5: E N S V
+//var n0 = points.FirstOrDefault(p => p.Source == n[0]);
+//n0.X = p1.X +1;
+//n0.Y = p1.Y;
+
+//var n1 = points.FirstOrDefault(p => p.Source == n[1]);
+//n1.X = p1.X ;
+//n1.Y = p1.Y + 1;
+
+//var n2 = points.FirstOrDefault(p => p.Source == n[2]);
+//n2.X = p1.X;
+//n2.Y = p1.Y-1;
+
+//var n3 = points.FirstOrDefault(p => p.Source == n[3]);
+//n3.X = p1.X-1;
+//n3.Y = p1.Y;
+
+////6: V S N E
+//var n0 = points.FirstOrDefault(p => p.Source == n[0]);
+//n0.X = p1.X - 1;
+//n0.Y = p1.Y;
+
+//var n1 = points.FirstOrDefault(p => p.Source == n[1]);
+//n1.X = p1.X;
+//n1.Y = p1.Y - 1;
+
+//var n2 = points.FirstOrDefault(p => p.Source == n[2]);
+//n2.X = p1.X;
+//n2.Y = p1.Y + 1;
+
+//var n3 = points.FirstOrDefault(p => p.Source == n[3]);
+//n3.X = p1.X + 1;
+//n3.Y = p1.Y;
+
+////7: V N S E
+//var n0 = points.FirstOrDefault(p => p.Source == n[0]);
+//n0.X = p1.X - 1;
+//n0.Y = p1.Y;
+
+//var n1 = points.FirstOrDefault(p => p.Source == n[1]);
+//n1.X = p1.X;
+//n1.Y = p1.Y + 1;
+
+//var n2 = points.FirstOrDefault(p => p.Source == n[2]);
+//n2.X = p1.X;
+//n2.Y = p1.Y - 1;
+
+//var n3 = points.FirstOrDefault(p => p.Source == n[3]);
+//n3.X = p1.X + 1;
+//n3.Y = p1.Y;
+
+////8: E S N V
+//var n0 = points.FirstOrDefault(p => p.Source == n[0]);
+//n0.X = p1.X + 1;
+//n0.Y = p1.Y;
+
+//var n1 = points.FirstOrDefault(p => p.Source == n[1]);
+//n1.X = p1.X;
+//n1.Y = p1.Y - 1;
+
+//var n2 = points.FirstOrDefault(p => p.Source == n[2]);
+//n2.X = p1.X;
+//n2.Y = p1.Y + 1;
+
+//var n3 = points.FirstOrDefault(p => p.Source == n[3]);
+//n3.X = p1.X - 1;
+//n3.Y = p1.Y;
 List<Point> withDimN = new List<Point>();
 withDimN.Add(p1);
 withDimN.Add(n0);
@@ -102,9 +220,13 @@ withDimN.Add(n2);
 withDimN.Add(n3);
 
 
-while (withDimN.Count!=points.Count)
+while (withDimN.Count!=points.Count )
 {
 
+    if(p1.X != int.MinValue && p1.Y != int.MinValue && p2.X != int.MinValue && p2.Y != int.MinValue && p3.X != int.MinValue && p3.Y != int.MinValue)
+    {
+        break;
+    }
     foreach (var point in points)
     {
         if (point.X == int.MinValue || point.Y == int.MinValue)
@@ -258,7 +380,7 @@ bool Has2NWIthValues(Point point)
             var found = false;
             foreach (var item in points)
             {
-                if (item.X == vecinicuval[0].X && item.Y == vecinicuval[1].Y)
+                if (item.X == vecinicuval[0].X&& item.Y == vecinicuval[1].Y)
                     found = true;
             }
 
@@ -283,13 +405,13 @@ bool Has2NWIthValues(Point point)
             var found = false;
             foreach (var item in points)
             {
-                if (item.X == vecinicuval[0].X && item.Y == vecinicuval[0].Y + 1)
+                if (item.X == vecinicuval[0].X&& item.Y == vecinicuval[0].Y + 1)
                     found = true;
             }
 
             if (!found)
             {
-                point.X = vecinicuval[0].X;
+                point.X = vecinicuval[0].X - 1;
                 point.Y = vecinicuval[0].Y + 1;
             }
 
@@ -304,13 +426,13 @@ bool Has2NWIthValues(Point point)
             var found = false;
             foreach (var item in points)
             {
-                if (item.X == vecinicuval[0].X && item.Y == vecinicuval[0].Y)
+                if (item.X == vecinicuval[0].X-1 && item.Y == vecinicuval[0].Y)
                     found = true;
             }
 
             if (!found)
             {
-                point.X = vecinicuval[0].X;
+                point.X = vecinicuval[0].X-1;
                 point.Y = vecinicuval[0].Y;
             }
 
@@ -325,19 +447,44 @@ bool Has2NWIthValues(Point point)
             var found = false;
             foreach (var item in points)
             {
-                if (item.X == vecinicuval[0].X && item.Y == vecinicuval[1].Y)
+                if (item.X == vecinicuval[1].X && item.Y == vecinicuval[0].Y)
                     found = true;
             }
 
             if (!found)
             {
-                point.X = vecinicuval[0].X;
-                point.Y = vecinicuval[1].Y;
+                point.X = vecinicuval[1].X;
+                point.Y = vecinicuval[0].Y;
             }
             else
             {
+                point.X = vecinicuval[0].X;
+                point.Y = vecinicuval[1].Y;
+            }
+
+            return true;
+        }
+
+        //EN
+        if (vecinicuval[0].X == vecinicuval[1].X - 1 && vecinicuval[0].Y == vecinicuval[1].Y + 1)
+        {
+            //findcommonneighbor
+            var found = false;
+            foreach (var item in points)
+            {
+                if (item.X == vecinicuval[1].X && item.Y == vecinicuval[0].Y)
+                    found = true;
+            }
+
+            if (!found)
+            {
                 point.X = vecinicuval[1].X;
                 point.Y = vecinicuval[0].Y;
+            }
+            else
+            {
+                point.X = vecinicuval[0].X;
+                point.Y = vecinicuval[1].Y;
             }
 
             return true;
@@ -390,7 +537,7 @@ bool Has2NWIthValues(Point point)
 
             return true;
         }
-        //VN
+        //VS
         if (vecinicuval[0].X == vecinicuval[1].X + 1 && vecinicuval[0].Y == vecinicuval[1].Y - 1)
         {
             //findcommonneighbor
