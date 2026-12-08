@@ -229,6 +229,11 @@ while (withDimN.Count != points.Count)
         if (duplicates.Count > 1)
         {
             Console.WriteLine("Duplicate found: " + point.Source);
+        } 
+        duplicates = withDimN.Where(p => p.X == point.X && p.Y == point.Y).ToList();
+        if (duplicates.Count > 1)
+        {
+            Console.WriteLine("Duplicate found: " + point.X + "," + point.Y);
         }
     }
     Console.WriteLine(withDimN.Count);
@@ -265,7 +270,7 @@ bool Has3Neith(Point point)
     {
         var noD = d.Select(dest => points.FirstOrDefault(p => p.Source == dest)).Where(p => p != null && p.X == int.MinValue && p.Y == int.MinValue).ToList();
         var n = noD.FirstOrDefault();
-        nd.OrderBy(p => p.X).ThenBy(p => p.Y).ToList();
+        nd=nd.OrderBy(p => p.X).ThenBy(p => p.Y).ToList();
         if (n.X == int.MinValue && n.Y == int.MinValue)
         {
             //n.X = nd[0].X + (nd[1].X - nd[0].X) + (nd[2].X - nd[0].X);
@@ -315,8 +320,11 @@ bool Has2NWIthValues(Point point)
     nn[2] = n.Count > 2 ? points.FirstOrDefault(p => p.Source == n[2]) : null;
     nn[3] = n.Count > 3 ? points.FirstOrDefault(p => p.Source == n[3]) : null;
     var vecinicuval = nn.Where(p => p != null && p.X != int.MinValue && p.Y != int.MinValue).ToList();
+    //i want vecicuval to be randomy ordered
+    vecinicuval.OrderBy(p => Guid.NewGuid()).ToList();
     if (n.Count <= 3)
         return false;
+
     if (vecinicuval.Count >= 2 && point.X == int.MinValue)
     {
         //VN
@@ -326,19 +334,19 @@ bool Has2NWIthValues(Point point)
             var found = false;
             foreach (var item in points)
             {
-                if (item.X == vecinicuval[0].Y && item.Y == vecinicuval[1].X)
-                    found = true;
+                if (item.X == vecinicuval[1].X && item.Y == vecinicuval[0].Y)
+                { found = true; break; }
             }
 
-            if (!found)
-            {
-                point.X = vecinicuval[0].X;
-                point.Y = vecinicuval[1].Y;
-            }
-            else
+            if (!found && point.X == int.MinValue)
             {
                 point.X = vecinicuval[1].X;
                 point.Y = vecinicuval[0].Y;
+            }
+            else if (point.X == int.MinValue)
+            {
+                point.X = vecinicuval[0].X;
+                point.Y = vecinicuval[1].Y;
             }
             return true;
         }
@@ -351,15 +359,15 @@ bool Has2NWIthValues(Point point)
             foreach (var item in points)
             {
                 if (item.X == vecinicuval[0].X && item.Y == vecinicuval[1].Y)
-                    found = true;
+                { found = true; break; }
             }
 
-            if (!found)
+            if (!found && point.X == int.MinValue)
             {
                 point.X = vecinicuval[0].X;
                 point.Y = vecinicuval[1].Y;
             }
-            else
+            else if (point.X == int.MinValue)
             {
                 point.X = vecinicuval[1].X;
                 point.Y = vecinicuval[0].Y;
@@ -375,11 +383,11 @@ bool Has2NWIthValues(Point point)
             var found = false;
             foreach (var item in points)
             {
-                if (item.X == vecinicuval[0].X && item.Y == vecinicuval[0].Y - 1)
-                    found = true;
+                if (item.X == vecinicuval[0].X && item.Y == vecinicuval[1].Y - 1)
+                { found = true; break; }
             }
 
-            if (!found)
+            if (!found && point.X == int.MinValue)
             {
                 point.X = vecinicuval[0].X;
                 point.Y = vecinicuval[0].Y - 1;
@@ -398,15 +406,15 @@ bool Has2NWIthValues(Point point)
             foreach (var item in points)
             {
                 if (item.X == vecinicuval[0].X && item.Y == vecinicuval[1].Y)
-                    found = true;
+                { found = true; break; }
             }
 
-            if (!found)
+            if (!found && point.X == int.MinValue)
             {
                 point.X = vecinicuval[0].X;
                 point.Y = vecinicuval[1].Y;
             }
-            else
+            else if (point.X == int.MinValue)
             {
                 point.X = vecinicuval[1].X;
                 point.Y = vecinicuval[0].Y;
@@ -423,15 +431,15 @@ bool Has2NWIthValues(Point point)
             foreach (var item in points)
             {
                 if (item.X == vecinicuval[0].X && item.Y == vecinicuval[1].Y)
-                    found = true;
+                { found = true; break; }
             }
 
-            if (!found)
+            if (!found && point.X == int.MinValue)
             {
                 point.X = vecinicuval[0].X;
                 point.Y = vecinicuval[1].Y;
             }
-            else
+            else if (point.X == int.MinValue)
             {
                 point.X = vecinicuval[1].X;
                 point.Y = vecinicuval[0].Y;
@@ -447,13 +455,13 @@ bool Has2NWIthValues(Point point)
             var found = false;
             foreach (var item in points)
             {
-                if (item.X == vecinicuval[0].X && item.Y == vecinicuval[0].Y + 1)
-                    found = true;
+                if (item.X == vecinicuval[0].X && item.Y == vecinicuval[1].Y + 1)
+                { found = true; break; }
             }
 
-            if (!found)
+            if (!found && point.X == int.MinValue)
             {
-                point.X = vecinicuval[0].X - 1;
+                point.X = vecinicuval[0].X;
                 point.Y = vecinicuval[0].Y + 1;
                 return true;
             }
@@ -469,13 +477,13 @@ bool Has2NWIthValues(Point point)
             var found = false;
             foreach (var item in points)
             {
-                if (item.X == vecinicuval[0].X - 1 && item.Y == vecinicuval[0].Y)
-                    found = true;
+                if (item.X == vecinicuval[1].X - 1 && item.Y == vecinicuval[0].Y)
+                { found = true; break; }
             }
 
-            if (!found)
+            if (!found && point.X == int.MinValue)
             {
-                point.X = vecinicuval[0].X - 1;
+                point.X = vecinicuval[1].X - 1;
                 point.Y = vecinicuval[0].Y;
                 return true;
             }
@@ -492,15 +500,15 @@ bool Has2NWIthValues(Point point)
             foreach (var item in points)
             {
                 if (item.X == vecinicuval[1].X && item.Y == vecinicuval[0].Y)
-                    found = true;
+                { found = true; break; }
             }
 
-            if (!found)
+            if (!found && point.X == int.MinValue)
             {
                 point.X = vecinicuval[1].X;
                 point.Y = vecinicuval[0].Y;
             }
-            else
+            else if (point.X == int.MinValue)
             {
                 point.X = vecinicuval[0].X;
                 point.Y = vecinicuval[1].Y;
@@ -517,15 +525,15 @@ bool Has2NWIthValues(Point point)
             foreach (var item in points)
             {
                 if (item.X == vecinicuval[1].X && item.Y == vecinicuval[0].Y)
-                    found = true;
+                { found = true; break; }
             }
 
-            if (!found)
+            if (!found && point.X == int.MinValue)
             {
                 point.X = vecinicuval[1].X;
                 point.Y = vecinicuval[0].Y;
             }
-            else
+            else if (point.X == int.MinValue)
             {
                 point.X = vecinicuval[0].X;
                 point.Y = vecinicuval[1].Y;
@@ -541,11 +549,11 @@ bool Has2NWIthValues(Point point)
             var found = false;
             foreach (var item in points)
             {
-                if (item.X == vecinicuval[0].X + 1 && item.Y == vecinicuval[1].Y)
-                    found = true;
+                if (item.X == vecinicuval[1].X + 1 && item.Y == vecinicuval[1].Y)
+                { found = true; break; }
             }
 
-            if (!found)
+            if (!found && point.X == int.MinValue)
             {
                 point.X = vecinicuval[0].X + 1;
                 point.Y = vecinicuval[1].Y;
@@ -564,15 +572,15 @@ bool Has2NWIthValues(Point point)
             foreach (var item in points)
             {
                 if (item.X == vecinicuval[1].X && item.Y == vecinicuval[0].Y)
-                    found = true;
+                { found = true; break; }
             }
 
-            if (!found)
+            if (!found && point.X == int.MinValue)
             {
                 point.X = vecinicuval[1].X;
                 point.Y = vecinicuval[0].Y;
             }
-            else
+            else if (point.X == int.MinValue)
             {
                 point.X = vecinicuval[0].X;
                 point.Y = vecinicuval[1].Y;
@@ -590,15 +598,15 @@ bool Has2NWIthValues(Point point)
             foreach (var item in points)
             {
                 if (item.X == vecinicuval[1].X && item.Y == vecinicuval[0].Y)
-                    found = true;
+                { found = true; break; }
             }
 
-            if (!found)
+            if (!found && point.X == int.MinValue)
             {
                 point.X = vecinicuval[1].X;
                 point.Y = vecinicuval[0].Y;
             }
-            else
+            else if (point.X == int.MinValue)
             {
                 point.X = vecinicuval[0].X;
                 point.Y = vecinicuval[1].Y;
